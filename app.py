@@ -3,7 +3,7 @@ import numpy as np
 from copy import deepcopy
 import os
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder='templates', static_folder='static')
 
 class SimplexSolver:
     """Classe pour résoudre les problèmes de programmation linéaire avec le simplexe"""
@@ -372,7 +372,12 @@ class SimplexSolver:
 
 @app.route('/')
 def home():
-    return 'Flask app is running on Railway!'
+    return render_template('index.html')
+
+
+@app.route('/health')
+def health():
+    return {'status': 'ok'}, 200
 
 
 @app.route('/app')
