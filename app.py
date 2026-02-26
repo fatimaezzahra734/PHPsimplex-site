@@ -372,6 +372,11 @@ class SimplexSolver:
 
 @app.route('/')
 def home():
+    return 'Flask app is running on Railway!'
+
+
+@app.route('/app')
+def app_home():
     return render_template('index.html')
 
 
