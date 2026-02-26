@@ -276,7 +276,7 @@ class SimplexSolver:
         """Résoudre le tableau du simplexe"""
         iteration = 0
         max_iterations = 1000
-        epsilon = 1e-8  # Increased from 1e-10 for numerical stability
+        epsilon = 1e-8
         
         while iteration < max_iterations:
             # Sauvegarder l'itération
@@ -297,30 +297,6 @@ class SimplexSolver:
                 # Solution optimale trouvée
                 solution = self._extract_solution(tableau)
                 optimal_value = -tableau[-1, -1]
-                
-                return {
-                    'success': True,
-                    'solution': solution,
-                    'optimal_value': optimal_value,
-                    'iterations': iteration,
-                    'message': 'Solution optimale trouvée'
-                }, tableau
-            
-            # ADDITIONAL CHECK: For degenerate problems (especially Phase 1),
-            # if the objective value is essentially 0, consider the solution optimal
-            # This handles cases where negative coefficients remain but the objective is already minimized
-            if abs(tableau[-1, -1]) < epsilon:
-                # Objective value is essentially 0
-                solution = self._extract_solution(tableau)
-                optimal_value = -tableau[-1, -1]
-                
-                return {
-                    'success': True,
-                    'solution': solution,
-                    'optimal_value': optimal_value,
-                    'iterations': iteration,
-                    'message': 'Solution optimale trouvée'
-                }, tableau
                 
                 return {
                     'success': True,
@@ -439,10 +415,9 @@ def solve():
         # Déterminer si c'est une maximisation ou minimisation
         is_maximization = (objective_type == 'max')
         
-        # IMPORTANT: L'algorithme du simplexe minimise toujours
-        # Pour maximisation: minimiser -c, puis inverser le résultat
-        # Pour minimisation: minimiser c directement
-        if is_maximization:
+        # IMPORTANT: Ce moteur résout une maximisation pour c fourni.
+        # Pour minimisation, on convertit en maximisation de -c.
+        if not is_maximization:
             c = -c
         
         # Valider les dimensions
@@ -474,7 +449,7 @@ def solve():
         else:
             result = solver.solve_two_phase()
         
-        # Inverser la valeur optimale si c'était une MAXIMISATION (car on a minimisé -c)
+        # La valeur renvoyée par le moteur est signée à l'envers pour affichage max.
         if result.get('success') and is_maximization:
             result['optimal_value'] = -result['optimal_value']
         

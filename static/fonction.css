@@ -12,6 +12,7 @@ body {
 /* Barre de navigation */
 header {
   background: rgba(0, 0, 0, 0.2);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   box-shadow: 0 2px 5px rgba(0,0,0,0.2);
 }
@@ -66,11 +67,30 @@ nav ul li a:hover {
   font-size: 1.1em;
 }
 
+.method-info {
+  background: #E8F4F8;
+  padding: 10px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+}
+
+.objective-help {
+  color: #666;
+  font-size: 0.85em;
+}
+
+.loading-block {
+  display: none;
+  text-align: center;
+  margin: 20px 0;
+}
+
 /* Formulaire */
 form {
   background: rgba(255, 255, 255, 0.15);
   padding: 30px;
   border-radius: 15px;
+  -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
   box-shadow: 0 4px 10px rgba(0,0,0,0.2);
   display: flex;

@@ -13,8 +13,8 @@
       <h1>Simplex Solver</h1>
       <ul>
         <li><a href="/">Accueil</a></li>
-        <li><a href="http://w.phpsimplex.com/fr/theorie_methode_simplexe.htm" target="_blank">Théorie</a></li>
-        <li><a href="http://w.phpsimplex.com/fr/exemple_methode_simplexe.htm" target="_blank">Exemples</a></li>
+        <li><a href="http://w.phpsimplex.com/fr/theorie_methode_simplexe.htm" target="_blank" rel="noopener noreferrer">Théorie</a></li>
+        <li><a href="http://w.phpsimplex.com/fr/exemple_methode_simplexe.htm" target="_blank" rel="noopener noreferrer">Exemples</a></li>
         <li><a href="#">Aide</a></li>
       </ul>
     </nav>
@@ -25,7 +25,7 @@
       <h2>Définir la fonction et les contraintes</h2>
       <p>Indiquez la fonction objectif et les contraintes de votre problème :</p>
 
-      <div id="method-info" style="background: #E8F4F8; padding: 10px; margin-bottom: 20px; border-radius: 8px;">
+      <div id="method-info" class="method-info">
         Méthode: <strong id="method-name"></strong>
       </div>
 
@@ -41,7 +41,7 @@
           <span>Z = </span>
           <div id="objective-inputs" class="coefficient-inputs"></div>
         </div>
-        <small style="color: #666; font-size: 0.85em;">Saisissez les coefficients pour chaque variable</small>
+        <small class="objective-help">Saisissez les coefficients pour chaque variable</small>
 
         <hr>
 
@@ -53,7 +53,7 @@
         <button type="button" onclick="window.location.href='/'" class="btn-secondary">Annuler</button>
       </form>
 
-      <div id="loading" style="display: none; text-align: center; margin: 20px 0;">
+      <div id="loading" class="loading-block">
         <p>Calcul en cours...</p>
       </div>
     </section>
